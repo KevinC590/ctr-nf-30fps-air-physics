@@ -1,87 +1,87 @@
-# Aire como a 30 FPS
+# 30 FPS Air Physics
 
-[English](README.md) | **Español**
+**English** | [Español](README.es.md)
 
-Mod para **CTR Nitro-Fueled** (PS4 USA, CUSA13795 v1.21) en el port de PC 0.9.9.
+A mod for **CTR Nitro-Fueled** (PS4 USA, CUSA13795 v1.21) on the 0.9.9 PC port.
 
-Hace que tu kart gane y pierda velocidad en el aire igual que a 30 FPS, como en consola, aunque juegues a 60, 120, 144 o más FPS.
+It makes your kart gain and lose speed in the air exactly as it does at 30 FPS on console, even if you play at 60, 120, 144 FPS or higher.
 
-> **Versión de prueba (0.1.0).** Se probó fuera del juego, con su función real de velocidad. Todavía falta confirmarlo jugando. Úsalo solo en **modo local**.
+> **Test version (0.1.0).** It was tested outside the game, using the game's real speed function. It still needs to be confirmed in actual play. Use it in **local mode** only.
 
-## El problema
+## The problem
 
-Mientras tu kart está en el aire, el juego sigue calculando su velocidad en cada cuadro. Esos cambios son muy pequeños y el juego los redondea.
+While your kart is in the air, the game keeps updating its speed every frame. Those changes are very small, and the game rounds them.
 
-- **A 30 FPS**, cada cambio es lo bastante grande para contar.
-- **Arriba de unos 34 FPS**, el cambio es más pequeño que el redondeo y se pierde. Tu velocidad casi se congela en el aire.
-- **Si vas muy por encima de tu máxima sin turbo**, el redondeo hace lo contrario: pierdes la velocidad extra más rápido.
+- **At 30 FPS**, each change is big enough to count.
+- **Above roughly 34 FPS**, the change is smaller than the rounding step and gets lost. Your speed nearly freezes in the air.
+- **If you are far above your top speed without a boost**, rounding does the opposite: you lose the extra speed faster.
 
-## Cómo te afecta jugar a más FPS
+## How higher FPS affects you
 
-Comparado con 30 FPS, sin el mod:
+Compared with 30 FPS, without the mod:
 
-| En el aire | Efecto | Qué pasa |
+| In the air | Effect | What happens |
 |---|---|---|
-| Aceleras por debajo de tu máxima | Desventaja | No recuperas velocidad |
-| Vas muy por encima de tu máxima, sin turbo | Desventaja | Pierdes más rápido la velocidad extra |
-| Sueltas el acelerador o frenas | Ventaja | Casi no pierdes velocidad |
-| Vas a tu máxima o con turbo, acelerando | Igual | Sin diferencia |
+| Accelerating below your top speed | Disadvantage | You do not regain speed |
+| Far above your top speed, no boost | Disadvantage | You lose the extra speed faster |
+| Releasing the accelerator or braking | Advantage | You barely lose speed |
+| At top speed or boosting, while accelerating | Same | No difference |
 
-## Qué hace el mod
+## What the mod does
 
-En el aire, calcula la velocidad **30 veces por segundo**, sin importar tus FPS. El juego se sigue viendo y moviendo a todos tus FPS.
+In the air, it updates speed **30 times per second**, whatever your frame rate. The game still looks and moves at your full FPS.
 
-Quita tanto las desventajas como la ventaja. También se aplica a los karts de la computadora.
+It removes the disadvantages and the advantage alike. It also applies to computer-controlled karts.
 
-## Resultados
+## Results
 
-Velocidad después de 1 segundo en el aire, con un kart tipo Velocidad (máxima de 2425):
+Speed after 1 second in the air, with a Speed-class kart (top speed 2425):
 
-| Caso | Velocidad inicial | 30 FPS | 60 FPS sin mod | 144 FPS sin mod | 60 y 144 FPS con mod |
+| Case | Starting speed | 30 FPS | 60 FPS, no mod | 144 FPS, no mod | 60 and 144 FPS, with mod |
 |---|---|---|---|---|---|
-| Acelerar | 1940 | 2124 | 1940 | 1939 | **2124** |
-| Soltar o frenar | 1940 | 1510 | 1936 | 1939 | **1510** |
-| Muy por encima de la máxima, sin turbo | 3638 | 3133 | 2991 | 2625 | **3133** |
-| Con turbo de +800, acelerando | 3225 | 3225 | 3225 | 3225 | **3225** |
+| Accelerating | 1940 | 2124 | 1940 | 1939 | **2124** |
+| Releasing or braking | 1940 | 1510 | 1936 | 1939 | **1510** |
+| Far above top speed, no boost | 3638 | 3133 | 2991 | 2625 | **3133** |
+| +800 boost, accelerating | 3225 | 3225 | 3225 | 3225 | **3225** |
 
-Con otros FPS puede haber una diferencia muy pequeña, de un solo cálculo.
+At other frame rates there may be a very small difference, equal to a single update.
 
-**Se nota más** en saltos largos, sobre todo si despegas lento. **Casi no se nota** en brincos cortos, o si ya vas a tu máxima o con turbo.
+**Most noticeable** on long jumps, especially if you take off slowly. **Barely noticeable** on short hops, or if you are already at top speed or boosting.
 
-## Qué no cambia
+## What does not change
 
-- La velocidad en el suelo: aceleración, frenado, derrapes y turbos.
-- La altura del salto y la gravedad.
-- El juego a 34 FPS o menos.
+- Speed on the ground: acceleration, braking, drifting and boosts.
+- Jump height and gravity.
+- The game at 34 FPS or below.
 
-## Limitaciones
+## Limitations
 
-- No corrige la espera antes de despegar, que puede variar un cuadro.
-- No cambia cómo despega el kart en rampas y crestas.
-- No cubre algunos saltos especiales durante los 2 segundos después de un efecto que te frena.
+- It does not fix the delay before takeoff, which can vary by one frame.
+- It does not change how the kart takes off from ramps and crests.
+- It does not cover some special jumps during the 2 seconds after an effect that slows you down.
 
-## Instalación
+## Installation
 
-1. Descarga `Aire-Como-30FPS-0.1.0.zip`. No lo descomprimas.
-2. Agrégalo desde la sección de mods del launcher del port.
-3. Actívalo e inicia el juego.
+1. Download `Aire-Como-30FPS-0.1.0.zip`. Do not extract it.
+2. Add it from the mods section of the port's launcher.
+3. Enable it and start the game.
 
-Para quitarlo, desactívalo en el launcher. No modifica los archivos del juego.
+To remove it, disable it in the launcher. It does not modify the game's files.
 
-## Cómo comprobar que funciona
+## How to check that it works
 
-En Contrarreloj, busca un salto largo y repítelo con el mod y sin él. Es más fácil si puedes ver la velocidad en pantalla.
+In Time Trial, find a long jump and repeat it with and without the mod. It is easier if you can see your speed on screen.
 
-- **Acelera** durante todo el salto, saliendo lento y sin turbo: con el mod, tu velocidad debe **subir**.
-- **Suelta el acelerador o frena** a medio vuelo: con el mod, tu velocidad debe **bajar bastante**.
+- **Accelerate** through the whole jump, taking off slowly and without a boost: with the mod, your speed should **go up**.
+- **Release the accelerator or brake** in mid-air: with the mod, your speed should **drop noticeably**.
 
-## Juego en línea
+## Online play
 
-No se ha probado y no se recomienda. El mod no bloquea el juego en línea, pero cambia la velocidad de tu kart.
+Untested and not recommended. The mod does not block online play, but it does change your kart's speed.
 
-## Pruebas realizadas
+## Testing
 
-Con la función real del juego, ejecutada fuera de él:
+Using the game's real function, run outside the game:
 
-- 20,000 vuelos al azar de 60 a 240 FPS: todos a un cálculo o menos del resultado a 30 FPS.
-- 600,000 casos que no debían cambiar (en el suelo, en reversa y a 34 FPS o menos): ningún cambio.
+- 20,000 random flights from 60 to 240 FPS: all within one update of the 30 FPS result.
+- 600,000 cases that should not change (on the ground, in reverse, and at 34 FPS or below): no changes.
